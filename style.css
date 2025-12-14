@@ -1,0 +1,386 @@
+/* =========================
+   BAZA / TYPO / LINKI
+   ========================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 10px auto 40px;
+    max-width: 1200px;
+    padding: 0 16px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #f3f4f6; /* tło jak allegro/x-kom */
+    color: #111827;
+    user-select: none;
+}
+
+a {
+    text-decoration: none;
+    color: #2563eb; /* niebieski jak w x-kom */
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   HEADER / TOP BAR
+   ========================= */
+
+.top-bar {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 20px 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 20px;
+    margin-right: 16px;
+    color: #111827;
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+.top-bar .left,
+.top-bar .right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-link {
+    margin-left: 12px;
+    font-size: 14px;
+    color: #2563eb;
+}
+
+.top-link:hover {
+    text-decoration: none;
+    color: #1d4ed8;
+}
+
+.user-label {
+    margin-right: 10px;
+    font-size: 14px;
+    color: #4b5563;
+    display: flex;
+    gap: 5px;
+}
+
+/* =========================
+   HEADER STRONY / SZUKAJKA
+   ========================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+    color: #111827;
+}
+
+.page-search input {
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    min-width: 280px;
+    font-size: 14px;
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.page-search input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px #2563eb33;
+}
+
+/* =========================
+   PRZYCISKI
+   ========================= */
+
+.btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.12s ease,
+        box-shadow 0.12s ease;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+}
+
+.btn:hover {
+    background-color: #1d4ed8;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(15, 23, 42, 0.2);
+}
+
+.btn[disabled] {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* =========================
+   SEKCJE KATEGORII
+   ========================= */
+
+.category-section {
+    margin-bottom: 36px;
+}
+
+.category-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 8px 0 16px;
+    color: #111827;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.category-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 64px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #4f46e5);
+}
+
+/* =========================
+   SIATKA PRODUKTÓW
+   ========================= */
+
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* 4 karty w rzędzie na desktopie, 2 na tabletach, 1 na mobile */
+.product-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px 16px 14px;
+    width: calc(25% - 12px);
+    min-width: 220px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+}
+
+.product-card-main {
+    margin-bottom: 12px;
+}
+
+.product-name {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.product-meta {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+}
+
+.product-category {
+    color: #9ca3af;
+}
+
+.price {
+    font-weight: 700;
+    margin: 4px 0;
+    font-size: 15px;
+    color: #111827;
+}
+
+.stock {
+    font-size: 13px;
+    color: #047857; /* zielony dla stocku */
+}
+
+.stock.admin {
+    color: #b45309; /* inny kolor dla admina, jeśli chcesz */
+}
+
+.product-desc {
+    font-size: 13px;
+    color: #4b5563;
+    margin-top: 8px;
+    line-height: 1.35;
+}
+
+.product-card-actions {
+    margin-top: 10px;
+}
+
+.add-to-cart-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.qty-label {
+    font-size: 13px;
+    color: #374151;
+}
+
+.qty-label input {
+    width: 80px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 13px;
+}
+
+/* =========================
+   FORMULARZE (logowanie, rejestr, admin)
+   ========================= */
+
+.form {
+    max-width: 420px;
+    background: #ffffff;
+    padding: 20px 22px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    margin-top: 8px;
+}
+
+.form label {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #374151;
+}
+
+.form input,
+.form select,
+.form textarea {
+    width: 100%;
+    padding: 7px 10px;
+    margin-top: 4px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px #2563eb33;
+}
+
+.form button {
+    margin-top: 16px;
+}
+
+/* =========================
+   TABELE (panel admina, zamówienia)
+   ========================= */
+
+.table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+.table th,
+.table td {
+    border: 1px solid #e5e7eb;
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+.table th {
+    background: #f9fafb;
+    font-weight: 600;
+    text-align: left;
+}
+
+/* =========================
+   RESPONSYWNOŚĆ
+   ========================= */
+
+@media (max-width: 992px) {
+    .product-card {
+        width: calc(33.333% - 12px);
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        margin: 16px auto 24px;
+    }
+
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        border-radius: 12px;
+    }
+
+    .product-card {
+        width: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 540px) {
+    .product-card {
+        width: 100%;
+    }
+
+    .page-search input {
+        min-width: 0;
+        width: 100%;
+    }
+}
